@@ -1,11 +1,11 @@
 "use client";
 
-import { ModelViewer } from "./components/canvas";
+import { ModelExperience } from "../components/ModelExperience";
 
 export default function Home() {
   return (
     <div>
-      <ModelViewer />
+      <ModelExperience />
     </div>
   );
 }
