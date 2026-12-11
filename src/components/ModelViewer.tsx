@@ -2,11 +2,22 @@
 
 import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
+import type { MeshStandardMaterial } from "three";
 import { EnvironmentType } from "../types/environment";
 
-function Trailer() {
-  const { scene } = useGLTF("/Trailer.glb");
+const STRIPES_MATERIAL = "Faixinhas | laranja Mega";
+const HEX_COLOR = /^#[0-9a-f]{6}$/i;
+
+function Trailer({ color }: { color: string }) {
+  const { scene, materials } = useGLTF("/Trailer.glb");
+
+  useEffect(() => {
+    if (!HEX_COLOR.test(color)) return;
+    const stripes = materials[STRIPES_MATERIAL] as MeshStandardMaterial;
+    stripes.color.set(color);
+  }, [materials, color]);
+
   return <primitive object={scene} />;
 }
 
@@ -14,9 +25,11 @@ useGLTF.preload("/Trailer.glb");
 
 export function ModelViewer({
   env,
+  color,
   lightColor,
 }: {
   env: EnvironmentType;
+  color: string;
   lightColor: string;
 }) {
   return (
@@ -26,7 +39,7 @@ export function ModelViewer({
         <directionalLight color={lightColor} position={[0, 0, 5]} />
         <Suspense fallback={null}>
           <Environment preset={env} />
-          <Trailer />
+          <Trailer color={color} />
         </Suspense>
         <OrbitControls />
       </Canvas>

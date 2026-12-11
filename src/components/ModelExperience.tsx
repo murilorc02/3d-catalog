@@ -12,7 +12,11 @@ export function ModelExperience() {
 
   return (
     <div className="w-full h-dvh flex flex-row">
-      <ModelViewer env={selectedEnv} lightColor={lightColor} />
+      <ModelViewer
+        env={selectedEnv}
+        color={propColor}
+        lightColor={lightColor}
+      />
       <Customizer
         env={selectedEnv}
         color={propColor}
