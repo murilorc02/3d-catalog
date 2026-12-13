@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment, OrbitControls, useGLTF } from "@react-three/drei";
+import { Center, Environment, OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useEffect } from "react";
 import { Color, type MeshStandardMaterial } from "three";
@@ -89,9 +89,11 @@ export function ModelViewer({
         <directionalLight color={lightColor} position={[0, 0, 5]} />
         <Suspense fallback={null}>
           <Environment preset={env} />
-          <Trailer color={color} />
+          <Center>
+            <Trailer color={color} />
+          </Center>
         </Suspense>
-        <OrbitControls />
+        <OrbitControls enablePan={false} />
       </Canvas>
     </div>
   );
