@@ -34,13 +34,13 @@ export function Customizer({
   ];
 
   return (
-    <div className="max-w-100 w-100 min-h-fit flex flex-col absolute right-0 bottom-0 m-12 bg-slate-50 p-5 gap-12 rounded-2xl">
+    <div className="max-w-100 w-100 min-h-fit flex flex-col absolute right-0 bottom-0 m-12 bg-[#1818186b] p-5 gap-12 rounded-2xl text-[#b9b9b9]">
       <div className="flex flex-row justify-between gap-x-18">
         <p>Environment</p>
         <select
           onChange={(e) => onChangeEnv(e.target.value as EnvironmentType)}
           value={env}
-          className={`max-w-50 border border-slate-400 rounded-md p-2 ${styles["right-col"]}`}
+          className={`max-w-50 border bg-[#181818] border-slate-400 rounded-md p-2 ${styles["right-col"]}`}
         >
           <option value={undefined} disabled>
             -- Select an option --
